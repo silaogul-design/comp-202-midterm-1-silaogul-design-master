@@ -1,0 +1,129 @@
+name: Autograding Tests
+'on':
+- workflow_dispatch
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: test1
+      id: test1
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test1
+        setup-command: mvn compile
+        command: mvn test -Dtest=SmartDeviceTest#light_test
+        timeout: 3
+        max-score: 2
+    - name: test2
+      id: test2
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test2
+        setup-command: mvn compile
+        command: mvn test -Dtest=SmartDeviceTest#speaker_test
+        timeout: 3
+        max-score: 2
+    - name: test3
+      id: test3
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test3
+        setup-command: mvn compile
+        command: mvn test -Dtest=SmartDeviceTest#no_exception_test
+        timeout: 4
+        max-score: 3
+    - name: test4
+      id: test4
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test4
+        setup-command: mvn compile
+        command: mvn test -Dtest=SmartDeviceTest#controller_methods_should_use_specific_interfaces_only
+        timeout: 3
+        max-score: 3
+    - name: test6
+      id: test6
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test6
+        setup-command: mvn compile
+        command: mvn test -Dtest=ReportPatternTest#testPlainTextBridgeImplementation
+        timeout: 3
+        max-score: 4
+    - name: test6
+      id: test6
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test6
+        setup-command: mvn compile
+        command: mvn test -Dtest=ReportPatternTest#testHtmlBridgeImplementation
+        timeout: 3
+        max-score: 3
+    - name: test7
+      id: test7
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test7
+        setup-command: mvn compile
+        command: mvn test -Dtest=ReportPatternTest#testHtmlBridgeImplementation
+        timeout: 4
+        max-score: 3
+    - name: test11
+      id: test11
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test11
+        setup-command: mvn compile
+        command: mvn test -Dtest=CoffeeTest#testFactoryCreatesEspresso
+        timeout: 5
+        max-score: 2
+    - name: test9
+      id: test9
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test9
+        setup-command: mvn compile
+        command: mvn test _Dtest=CoffeeTest#testOrderMatters
+        timeout: 5
+        max-score: 3
+    - name: test10
+      id: test10
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: test10
+        setup-command: mvn compile
+        command: mvn test -Dtest=CoffeeTest#testFactoryInvalidType
+        timeout: 5
+        max-score: 2
+    - name: mvn test11
+      id: mvn-test11
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: mvn test11
+        setup-command: mvn compile
+        command: mvn test -Dtest=CoffeeTest#testFactoryCreatesEspresso
+        timeout: 5
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST1_RESULTS: "${{steps.test1.outputs.result}}"
+        TEST2_RESULTS: "${{steps.test2.outputs.result}}"
+        TEST3_RESULTS: "${{steps.test3.outputs.result}}"
+        TEST4_RESULTS: "${{steps.test4.outputs.result}}"
+        TEST6_RESULTS: "${{steps.test6.outputs.result}}"
+        TEST7_RESULTS: "${{steps.test7.outputs.result}}"
+        TEST11_RESULTS: "${{steps.test11.outputs.result}}"
+        TEST9_RESULTS: "${{steps.test9.outputs.result}}"
+        TEST10_RESULTS: "${{steps.test10.outputs.result}}"
+        MVN-TEST11_RESULTS: "${{steps.mvn-test11.outputs.result}}"
+      with:
+        runners: test1,test2,test3,test4,test6,test6,test7,test11,test9,test10,mvn-test11
